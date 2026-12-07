@@ -3,30 +3,26 @@ name: Build MBS Windows Installer
 on:
   workflow_dispatch:
 
-permissions:
-  contents: read
-
 jobs:
   build:
-    name: Build for Windows 10 and 11
     runs-on: windows-latest
 
     steps:
-      - name: Checkout MBS source
+      - name: Get project files
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
+      - name: Install Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
 
-      - name: Install dependencies
+      - name: Install project packages
         run: npm install
 
-      - name: Build MBS Setup.exe
+      - name: Build Windows installer
         run: npm run dist:win
 
-      - name: Upload installer
+      - name: Save installer
         uses: actions/upload-artifact@v4
         with:
           name: MBS-Windows-Setup
