@@ -1,0 +1,27 @@
+{
+  "name": "mbs-desktop",
+  "version": "1.0.0",
+  "description": "MBS Customer Ledger & Debt Management - Windows Desktop",
+  "main": "desktop-main.cjs",
+  "author": "MBS",
+  "license": "UNLICENSED",
+  "scripts": { "start": "electron .", "dist:win": "electron-builder --win nsis --x64" },
+  "devDependencies": { "electron": "^36.3.2", "electron-builder": "^26.0.12" },
+  "build": {
+    "appId": "com.mbs.ledger",
+    "productName": "MBS",
+    "asar": true,
+    "directories": { "output": "release" },
+    "files": ["desktop-main.cjs", "index.html", "sw.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable.png", "apple-touch-icon.png", "icon.ico", "package.json"],
+    "win": { "target": [{ "target": "nsis", "arch": ["x64"] }], "icon": "icon.ico", "artifactName": "MBS-Setup-${version}-${arch}.${ext}" },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "MBS",
+      "uninstallDisplayName": "MBS",
+      "deleteAppDataOnUninstall": false
+    }
+  }
+}
